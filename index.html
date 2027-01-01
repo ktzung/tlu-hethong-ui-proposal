@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clone &amp; Phân tích UI/UX — TLU E-Office (/HeThong)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="page-header-fixed page-sidebar-closed-hide-logo page-content-white left-sidebar layout-theme-new" color-theme="darkcerulean" data-mode="clone" data-viewport="desktop">
+
+  <!-- Control Toolbar for Analysis (outside the 1:1 clone frame) -->
+  <div class="audit-toolbar" id="auditToolbar">
+    <div class="audit-toolbar-left">
+      <span class="audit-badge">TLU /HeThong UI Clone &amp; Audit</span>
+      <div class="mode-switcher" role="tablist" aria-label="Chế độ xem">
+        <button class="mode-btn active" data-mode="clone" title="Giao diện giống 1:1 bản hiện tại trên giangvien.tlu.edu.vn/HeThong">
+          <i class="fa fa-clone"></i> 1. Bản Clone Hiện Tại (1:1)
+        </button>
+        <button class="mode-btn" data-mode="audit" title="Làm nổi bật các lỗi UI/UX &amp; CSS trực tiếp trên bản clone">
+          <i class="fa fa-bug"></i> 2. Đánh dấu Nhược điểm
+        </button>
+        <button class="mode-btn" data-mode="redesign" title="Đề xuất giao diện tối ưu cho Giảng viên (Dashboard + Điều hướng phẳng + Responsive)">
+          <i class="fa fa-magic"></i> 3. Đề xuất Cải tiến (UX Mới)
+        </button>
+        <button class="mode-btn" data-mode="proposal" title="Báo cáo phân tích &amp; đề xuất chính thức gửi Lãnh đạo">
+          <i class="fa fa-file-text-o"></i> 4. Báo cáo Gửi Lãnh đạo
+        </button>
+      </div>
+    </div>
+    <div class="audit-toolbar-right">
+      <div class="viewport-switcher" aria-label="Kích thước màn hình">
+        <button class="vp-btn active" data-vp="desktop"><i class="fa fa-desktop"></i> Desktop (1280px)</button>
+        <button class="vp-btn" data-vp="tablet"><i class="fa fa-tablet"></i> Tablet (768px)</button>
+        <button class="vp-btn" data-vp="mobile"><i class="fa fa-mobile"></i> Mobile (375px)</button>
+      </div>
+      <button class="audit-drawer-toggle" id="toggleFindingsBtn">
+        <i class="fa fa-list-ul"></i> Danh sách lỗi (<span id="issueCount">10</span>)
+      </button>
+      <!-- =========================================================
+           MODE 4: EXECUTIVE PROPOSAL FOR LEADERSHIP
+           ========================================================= -->
+      <div class="proposal-root" id="proposalRoot" style="display: none;">
+        <div class="prop-container">
+          <div class="prop-hero">
+            <div class="prop-hero-left">
+              <span class="prop-eyebrow">BÁO CÁO PHÂN TÍCH &amp; ĐỀ XUẤT CẢI TIẾN UI/UX</span>
+              <h1>Nâng cấp Giao diện Cổng Giảng viên (TLU E-Office)</h1>
+              <p>Đề xuất chuyển đổi từ mô hình quản trị hành chính đa tầng sang <strong>Cổng tác nghiệp Giảng viên</strong> hiện đại, chuẩn Responsive đa thiết bị và đồng bộ nhận diện <strong>Khiên Đại học Thủy Lợi (1959)</strong>.</p>
+            </div>
+            <div class="prop-hero-actions">
+              <button class="rd-btn-primary" onclick="window.print()">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+                In / Lưu PDF trình Lãnh đạo
+              </button>
+              <button class="rd-btn-secondary" id="propJumpRedesign">Xem Demo Giao diện Mới</button>
+            </div>
+          </div>
+
+          <div class="prop-metrics-row">
+            <div class="prop-metric">
+              <strong>4 → 1</strong>
+              <span>Giảm số bước vào Nhập điểm / Điểm danh</span>
+            </div>
+            <div class="prop-metric">
+              <strong>100%</strong>
+              <span>Khắc phục lỗi che khuất Tablet &amp; ẩn Đăng xuất Mobile</span>
+            </div>
+            <div class="prop-metric">
+              <strong>10 lỗi</strong>
+              <span>Nhược điểm kỹ thuật &amp; UX đã kiểm chứng trên hệ thống thật</span>
+            </div>
+          </div>
+
+          <section class="prop-section">
+            <h2>1. Đối chiếu Hiện trạng (/HeThong) &amp; Đề xuất Cải tiến</h2>
+            <div class="prop-table-wrap">
+              <table class="prop-table">
+                <thead>
+                  <tr>
+                    <th>Tiêu chí</th>
+                    <th>Hiện trạng (giangvien.tlu.edu.vn/HeThong)</th>
+                    <th>Đề xuất Cải tiến (TLU-Digi v2)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Màn hình mặc định</strong></td>
+                    <td>Hiển thị <em>Lịch công tác chung</em> rỗng (<code>Ngày này chưa có lịch</code>) và 4 thẻ số <code>0</code>. Không có lịch dạy hay lớp đang phụ trách.</td>
+                    <td>Mở thẳng <strong>Dashboard Giảng viên</strong>: Lịch dạy hôm nay, danh sách lớp học phần kèm nút 1-click (Điểm danh, Điểm TK, DSSV) và nhắc hạn nhập điểm.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Điều hướng &amp; Tìm kiếm</strong></td>
+                    <td>Menu cây 3–4 tầng đóng mặc định; cấp 3 không thụt lề (<code>padding-left: 43px !important</code>); ghim đè lên icon; thanh tìm kiếm bị ẩn.</td>
+                    <td>Làm phẳng tối đa <strong>2 cấp</strong>, mở rộng <code>256px</code> không cắt chữ; bổ sung tìm kiếm nhanh <code>Ctrl+K</code> theo tên chức năng / mã lớp.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Responsive Tablet &amp; Mobile</strong></td>
+                    <td>Tablet <code>768px</code>: Sidebar đè lên 31% nội dung. Mobile <code>375px</code>: Ẩn hoàn toàn nút <strong>Đăng xuất</strong>; trang đăng nhập tràn form ra khỏi màn hình.</td>
+                    <td>Mobile-first: Tự động thu sidebar thành Drawer trượt, giữ nút Đăng xuất trên mọi màn hình, thẻ KPI co giãn linh hoạt.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Màu sắc, Icon &amp; Font chữ</strong></td>
+                    <td>Màu <code>#0a558c</code> phẳng, font <code>Tahoma</code> thô, trộn lẫn icon cũ (FontAwesome 4.7 + Simple Line + ASCVN).</td>
+                    <td>Đồng bộ <strong>Logo Khiên TLU 1959</strong> (Cobalt <code>#0B3C8C</code> + Crimson <code>#C81E2B</code>), font <code>Be Vietnam Pro</code> tối ưu tiếng Việt, bộ icon SVG nét mảnh đồng nhất.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="prop-section">
+            <h2>2. Lộ trình Triển khai Khuyến nghị (3 Giai đoạn)</h2>
+            <div class="prop-roadmap">
+              <div class="prop-phase">
+                <span class="phase-badge p1">Giai đoạn 1 · Khẩn cấp (1–2 tuần)</span>
+                <h3>Vá lỗi Responsive &amp; CSS Sidebar</h3>
+                <ul>
+                  <li>Bỏ quy tắc ẩn <code>.dropdown-user</code> ở <code>@media (max-width: 480px)</code> để khôi phục nút Đăng xuất trên điện thoại.</li>
+                  <li>Ẩn <code>.page-sidebar</code> thành drawer trên Tablet (<code>≤991px</code>) để không đè lên bảng nội dung.</li>
+                  <li>Sửa <code>padding-left</code> cấp 3, đặt lại vị trí <code>right</code> cho nút ghim, bỏ <code>height: 598px</code> cứng ở lịch.</li>
+                </ul>
+              </div>
+              <div class="prop-phase">
+                <span class="phase-badge p2">Giai đoạn 2 · Trọng tâm (3–4 tuần)</span>
+                <h3>Dashboard Giảng viên &amp; Điều hướng phẳng</h3>
+                <ul>
+                  <li>Thiết lập trang chủ mặc định theo vai trò Giảng viên (Lịch dạy tuần + Lớp học phần hiện tại + Nhắc hạn nhập điểm).</li>
+                  <li>Gom nhóm menu tối đa 2 cấp và bật thanh tìm kiếm nhanh <code>Ctrl+K</code>.</li>
+                </ul>
+              </div>
+              <div class="prop-phase">
+                <span class="phase-badge p3">Giai đoạn 3 · Đồng bộ (1–2 tháng)</span>
+                <h3>Nhận diện Khiên TLU &amp; Hiện đại hóa Frontend</h3>
+                <ul>
+                  <li>Áp dụng bộ màu Cobalt – Crimson, font <code>Be Vietnam Pro</code> và bộ icon SVG đồng nhất.</li>
+                  <li>Từng bước loại bỏ <code>&lt;iframe&gt;</code> và xung đột CSS giữa Bootstrap 3 / Bootstrap 5 / Kendo cũ.</li>
+                </ul>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <!-- Interactive Quick Action Modal for Mode 3 -->
+      <div class="rd-modal-backdrop" id="rdQuickModal" style="display: none;">
+        <div class="rd-modal">
+          <div class="rd-modal-head">
+            <h4 id="rdModalTitle">Thao tác nhanh</h4>
+            <button id="rdModalClose" aria-label="Đóng">&times;</button>
+          </div>
+          <div class="rd-modal-body" id="rdModalBody"></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Viewport Frame -->
+  <div class="viewport-stage">
+    <div class="viewport-frame" id="viewportFrame">
+
+      <!-- =========================================================
+           MODE 1 & 2: 1:1 CLONE OF https://giangvien.tlu.edu.vn/HeThong
+           ========================================================= -->
+      <div class="tlu-clone-root" id="cloneRoot">
+        <div class="tab_container">
+          <div class="page-wrapper">
+
+            <!-- Fixed 50px Header -->
+            <div class="page-header navbar navbar-fixed-top">
+              <div class="page-header-inner">
+                <div class="page-logo" data-audit="header-logo">
+                  <a href="javascript:;" class="logo-link">
+                    <div class="logo-angled-bg">
+                      <div class="tlu-emblem">TLU</div>
+                      <div class="tlu-brand-text">
+                        <strong>ĐẠI HỌC THỦY LỢI</strong>
+                        <span>E-OFFICE GIẢNG VIÊN</span>
+                      </div>
+                    </div>
+                  </a>
+                </div>
+
+                <!-- Mobile hamburger (low contrast on #0a558c in real site) -->
+                <a href="javascript:;" class="menu-toggler responsive-toggler" id="mobileMenuToggle" data-audit="mobile-hamburger" title="Mở menu">
+                  <i class="fa fa-bars"></i>
+                </a>
+
+                <div class="menu-top-left">
+                  <div class="page-sidebar-top">
+                    <ul class="nav navbar-nav menu-pinned" id="pinnedTopBar">
+                      <li class="item-menu-pinned" data-id="76">
+                        <a href="javascript:;" data-title="Lịch theo tiến độ" data-url="/GiangVien/LichTheoTienDo">
+                          <i class="fa fa-calendar-check-o"></i> Lịch theo tiến độ
+                        </a>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+
+                <div class="top-menu" data-audit="top-menu-wrap">
+                  <ul class="nav navbar-nav float-end">
+                    <li class="dropdown nav-item">
+                      <a class="dropdown-toggle nav-link dropdown-item" id="btn_openDashboardQuyTrinh" title="Quy trình / Phân hệ">
+                        <i class="fa fa-th"></i>
+                      </a>
+                    </li>
+                    <li class="dropdown dropdown-extended dropdown-notification nav-item" id="asc_header_notification_bar" data-audit="empty-notif" title="Thông báo (đang rỗng)">
+                      <!-- Thực tế trên /HeThong thẻ li#asc_header_notification_bar đang rỗng -->
+                    </li>
+                    <li class="dropdown dropdown-user nav-item" data-audit="user-hidden-mobile">
+                      <a href="javascript:;" class="dropdown-toggle nav-link dropdown-item" id="userDropdownBtn">
+                        <span class="alphabet-avatar"><i class="fa fa-user"></i></span>
+                        <span class="username username-hide-on-mobile">Giảng viên TLU</span>
+                        <i class="fa fa-angle-down"></i>
+                      </a>
+                      <ul class="dropdown-menu menu-info" id="userDropdownMenu">
+                        <li class="nav-item"><a class="nav-link" href="javascript:;"><i class="fa fa-refresh"></i> Xóa cache</a></li>
+                        <li class="nav-item"><a class="nav-link" href="javascript:;"><i class="fa fa-key"></i> Đổi mật khẩu</a></li>
+                        <li class="nav-item"><a class="nav-link" href="javascript:;"><i class="fa fa-user-secret"></i> Thay đổi bí danh</a></li>
+                        <li class="nav-item"><a class="nav-link" href="javascript:;"><i class="fa fa-id-card-o"></i> Thay đổi thông tin</a></li>
+                        <li class="nav-item"><a class="nav-link" href="javascript:;"><i class="fa fa-sign-out"></i> Đăng xuất</a></li>
+                      </ul>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <!-- Fixed 235px Left Sidebar -->
+            <div class="page-sidebar" id="pageSidebar" data-audit="sidebar-overlap">
+              <div class="top-sidebar">
+                <a href="javascript:;" class="control-group close-group" id="toggleAllGroups" title="Đóng/Mở tất cả nhóm">
+                  <i class="fa fa-caret-down"></i>
+                </a>
+                <a href="javascript:;" class="control-sidebar" id="toggleMiniSidebar" title="Thu gọn thanh bên">
+                  <i class="fa fa-bars"></i>
+                </a>
+              </div>
+
+              <div class="body-sidebar" id="sidebar-scroll">
+                <ul class="sidebar-menu" id="menu">
+
+                  <!-- GROUP 1: E-OFFICE -->
+                  <li class="group-item">
+                    <div class="group-title close-mn" data-group="eoffice">
+                      <h6>E-OFFICE</h6>
+                    </div>
+                    <ul class="group-menu" style="display: none;">
+                      <li class="allow-pin"><a href="javascript:;" class="leaf-link" data-id="46" data-title="Thông báo"><i class="fa fa-bullhorn"></i><span>Thông báo</span></a><button class="submit-pin-menu" data-id="46" data-title="Thông báo"><i class="fa fa-thumb-tack"></i></button></li>
+                      <li class="allow-pin"><a href="javascript:;" class="leaf-link" data-id="48" data-title="Lịch công tác chung"><i class="fa fa-calendar"></i><span>Lịch công tác chung</span></a><button class="submit-pin-menu" data-id="48" data-title="Lịch công tác chung"><i class="fa fa-thumb-tack"></i></button></li>
+                      <li class="allow-pin"><a href="javascript:;" class="leaf-link" data-id="47" data-title="Hộp thư"><i class="fa fa-envelope-o"></i><span>Hộp thư</span></a><button class="submit-pin-menu" data-id="47" data-title="Hộp thư"><i class="fa fa-thumb-tack"></i></button></li>
+                    </ul>
+                  </li>
+
+                  <!-- GROUP 2: CÔNG TÁC GIẢNG DẠY (Expanded by default here to show KQHT tree issues, or collapsible) -->
+                  <li class="group-item">
+                    <div class="group-title" data-group="giangday">
+                      <h6>CÔNG TÁC GIẢNG DẠY</h6>
+                    </div>
+                    <ul class="group-menu">
+                      <li class="has-sub">
+                        <a href="javascript:;" class="parent-toggle"><i class="fa fa-check-square-o"></i><span>Chuyên cần - Rèn luyện</span><div class="according-menu"></div></a>
+                        <ul class="sub-menu" style="display: none;">
+                          <li class="allow-pin"><a href="javascript:;" class="leaf-link" data-id="1600" data-title="Điểm danh QR Code">Điểm danh QR Code</a></li>
+                          <li class="allow-pin"><a href="javascript:;" class="leaf-link" data-id="81" data-title="Điểm danh sinh viên">Điểm danh sinh viên</a></li>
+                          <li class="allow-pin"><a href="javascript:;" class="leaf-link" data-id="1327" data-title="Điểm danh theo lớp học phần">Điểm danh theo lớp học phần</a></li>
+                          <li class="allow-pin"><a href="javascript:;" class="leaf-link" data-id="1632" data-title="GVCN - Nhập điểm rèn luyện">GVCN - Nhập điểm rèn luyện</a></li>
+                        </ul>
+                      </li>
+
+                      <!-- Quản lý kết quả học tập (highlighted in user's screenshot!) -->
+                      <li class="has-sub show-mn active-mn" data-audit="kqht-tree">
+                        <a href="javascript:;" class="parent-toggle"><i class="fa fa-table"></i><span>Quản lý kết quả học tập</span><div class="according-menu"></div></a>
+                        <ul class="sub-menu">
+                          <li class="has-sub show-mn">
+                            <a href="javascript:;" class="parent-toggle">Quản lý tổ chức thi học phần<div class="according-menu"></div></a>
+                            <ul class="nav-sub-childmenu submenu-content">
+                              <li class="allow-pin"><a href="javascript:;" class="leaf-link" data-id="7689" data-title="Nhập điểm theo lịch thi">Nhập điểm theo lịch thi</a><button class="submit-pin-menu" data-id="7689" data-title="Nhập điểm theo lịch thi"><i class="fa fa-thumb-tack"></i></button></li>
+                              <li class="allow-pin"><a href="javascript:;" class="leaf-link" data-id="7691" data-title="Nhập điểm túi bài thi - thống nhất điểm">Nhập điểm túi bài thi - thống nhất điểm</a><button class="submit-pin-menu" data-id="7691" data-title="Nhập điểm túi bài thi - thống nhất điểm"><i class="fa fa-thumb-tack"></i></button></li>
+                            </ul>
+                          </li>
+                          <li class="has-sub show-mn" data-audit="chevron-collision">
+                            <a href="javascript:;" class="parent-toggle">Quản lý KQHT theo LHP<div class="according-menu"></div></a>
+                            <ul class="nav-sub-childmenu submenu-content">
+                              <li class="allow-pin"><a href="javascript:;" class="leaf-link" data-id="7665" data-title="Nhập điểm thường kỳ">Nhập điểm thường kỳ</a><button class="submit-pin-menu" data-id="7665" data-title="Nhập điểm thường kỳ"><i class="fa fa-thumb-tack"></i></button></li>
+                              <li class="allow-pin"><a href="javascript:;" class="leaf-link" data-id="7671" data-title="Nhập điểm cuối kỳ">Nhập điểm cuối kỳ</a><button class="submit-pin-menu" data-id="7671" data-title="Nhập điểm cuối kỳ"><i class="fa fa-thumb-tack"></i></button></li>
+                            </ul>
+                          </li>
+                        </ul>
+                      </li>
+
+                      <li class="allow-pin" data-audit="pin-overlap">
+                        <a href="javascript:;" class="leaf-link" data-id="76" data-title="Lịch theo tiến độ"><i class="fa fa-calendar-check-o"></i><span>Lịch theo tiến độ</span></a>
+                        <button class="submit-pin-menu pinned" data-id="76" data-title="Lịch theo tiến độ" title="Bỏ ghim"><i class="fa fa-thumb-tack"></i><i class="fa fa-ban"></i></button>
+                      </li>
+                      <li class="allow-pin"><a href="javascript:;" class="leaf-link" data-id="77" data-title="Lịch theo tuần"><i class="fa fa-calendar-o"></i><span>Lịch theo tuần</span></a></li>
+                      <li class="allow-pin"><a href="javascript:;" class="leaf-link" data-id="1322" data-title="Lịch toàn trường"><i class="fa fa-university"></i><span>Lịch toàn trường</span></a></li>
+                      <li class="allow-pin"><a href="javascript:;" class="leaf-link" data-id="78" data-title="Đề xuất tạm ngưng lịch dạy"><i class="fa fa-pause-circle-o"></i><span>Đề xuất tạm ngưng lịch dạy</span></a></li>
+                      <li class="allow-pin"><a href="javascript:;" class="leaf-link" data-id="5169" data-title="Lịch phòng theo tuần"><i class="fa fa-building-o"></i><span>Lịch phòng theo tuần</span></a></li>
+                      <li class="allow-pin"><a href="javascript:;" class="leaf-link" data-id="79" data-title="Đề xuất dạy bù"><i class="fa fa-plus-circle"></i><span>Đề xuất dạy bù</span></a></li>
+                      <li class="allow-pin"><a href="javascript:;" class="leaf-link" data-id="80" data-title="Đề xuất dạy thay"><i class="fa fa-exchange"></i><span>Đề xuất dạy thay</span></a></li>
+                      <li class="allow-pin"><a href="javascript:;" class="leaf-link" data-id="83" data-title="Thống kê thực giảng, coi thi"><i class="fa fa-bar-chart"></i><span>Thống kê thực giảng, coi thi</span></a></li>
+                      <li class="has-sub">
+                        <a href="javascript:;" class="parent-toggle"><i class="fa fa-list-alt"></i><span>Khảo sát</span><div class="according-menu"></div></a>
+                        <ul class="sub-menu" style="display: none;">
+                          <li class="allow-pin"><a href="javascript:;" class="leaf-link" data-id="7717" data-title="Khảo sát sự kiện">Khảo sát sự kiện</a></li>
+                          <li class="allow-pin"><a href="javascript:;" class="leaf-link" data-id="7770" data-title="Thống kê khảo sát giảng dạy">Thống kê khảo sát giảng dạy</a></li>
+                        </ul>
+                      </li>
+                    </ul>
+                  </li>
+
+                  <!-- GROUP 3: QUẢN LÝ SINH VIÊN -->
+                  <li class="group-item">
+                    <div class="group-title close-mn" data-group="sinhvien">
+                      <h6>QUẢN LÝ SINH VIÊN</h6>
+                    </div>
+                    <ul class="group-menu" style="display: none;">
+                      <li class="has-sub">
+                        <a href="javascript:;" class="parent-toggle"><i class="fa fa-book"></i><span>Sổ tay giảng viên</span><div class="according-menu"></div></a>
+                        <ul class="sub-menu" style="display: none;">
+                          <li class="allow-pin"><a href="javascript:;" class="leaf-link" data-id="1256" data-title="Danh sách lớp học phần">Danh sách lớp học phần</a></li>
+                          <li class="allow-pin"><a href="javascript:;" class="leaf-link" data-id="1721" data-title="Sổ tay lớp chủ nhiệm">Sổ tay lớp chủ nhiệm</a></li>
+                        </ul>
+                      </li>
+                    </ul>
+                  </li>
+
+                  <!-- GROUP 4: ĐỀ CƯƠNG HỌC PHẦN -->
+                  <li class="group-item">
+                    <div class="group-title close-mn" data-group="decuong">
+                      <h6>ĐỀ CƯƠNG HỌC PHẦN</h6>
+                    </div>
+                    <ul class="group-menu" style="display: none;">
+                      <li class="has-sub">
+                        <a href="javascript:;" class="parent-toggle"><i class="fa fa-file-text-o"></i><span>Đề cương môn học</span><div class="according-menu"></div></a>
+                        <ul class="sub-menu" style="display: none;">
+                          <li class="allow-pin"><a href="javascript:;" class="leaf-link" data-id="7780" data-title="Biên soạn đề cương">Biên soạn đề cương</a></li>
+                          <li class="allow-pin"><a href="javascript:;" class="leaf-link" data-id="10841" data-title="Đề cương - học phần chương trình khung">Đề cương - học phần chương trình khung</a></li>
+                          <li class="allow-pin"><a href="javascript:;" class="leaf-link" data-id="11960" data-title="Quản lý đề cương chi tiết">Quản lý đề cương chi tiết</a></li>
+                          <li class="allow-pin"><a href="javascript:;" class="leaf-link" data-id="11975" data-title="Quản lý đề cương chi tiết (TBM)">Quản lý đề cương chi tiết (TBM)</a></li>
+                          <li class="allow-pin"><a href="javascript:;" class="leaf-link" data-id="11969" data-title="Phát hành đề cương">Phát hành đề cương</a></li>
+                        </ul>
+                      </li>
+                    </ul>
+                  </li>
+
+                </ul>
+              </div>
+            </div>
+
+            <!-- Main Content Area (35px tab bar + iframe simulation) -->
+            <div class="content-site">
+              <div class="header-content">
+                <div class="tab-fixed">
+                  <ul class="nav nav-tabs clearfix" id="tablist">
+                    <li class="nav-item tab_pined active_tabs" data-tab="dashboard">
+                      <a class="nav-link"><i class="fa fa-home"></i> Dashboard</a>
+                    </li>
+                  </ul>
+                  <div class="tab-scroll-controls">
+                    <button type="button" title="Trước"><i class="fa fa-angle-left"></i></button>
+                    <button type="button" title="Sau"><i class="fa fa-angle-right"></i></button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="wp-iframe" id="wpIframe">
+                <!-- Tab Pane: Default /HeThong/Dashboard -->
+                <div class="dashboard-iframe-sim" id="pane-dashboard">
+                  <div class="dash-row">
+                    <div class="dash-col-8">
+                      <div class="dashboard-tabs" data-audit="empty-calendar-gap">
+                        <div class="dash-card-header">
+                          <span class="dash-title">LỊCH CÔNG TÁC NGÀY 01/01/2027</span>
+                          <div class="dash-date-nav">
+                            <button class="btn-mini"><i class="fa fa-chevron-left"></i></button>
+                            <button class="btn-mini">Hôm nay</button>
+                            <button class="btn-mini"><i class="fa fa-chevron-right"></i></button>
+                          </div>
+                        </div>
+                        <div id="calendar-widget">
+                          <table class="calendar-table">
+                            <thead>
+                              <tr>
+                                <th style="width: 110px;">Thời gian</th>
+                                <th>Nội dung công việc</th>
+                                <th style="width: 140px;">Địa điểm</th>
+                              </tr>
+                            </thead>
+                            <tbody>
+                              <tr>
+                                <td colspan="3" class="empty-cal-cell">
+                                  <i class="fa fa-calendar-times-o"></i>
+                                  <span>Ngày này chưa có lịch</span>
+                                  <small class="audit-hint">(Mặc định chỉ hiển thị Lịch công tác chung rỗng thay vì Lịch giảng dạy &amp; Lớp học phần của Giảng viên)</small>
+                                </td>
+                              </tr>
+                            </tbody>
+                          </table>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="dash-col-4">
+                      <div class="stat-grid-2x2">
+                        <div class="box-card">
+                          <div class="card-content">
+                            <div class="card-top">
+                              <span class="card-num">0</span>
+                              <span class="card-icon bg-blue"><i class="fa fa-envelope-o"></i></span>
+                            </div>
+                            <a class="txt" href="javascript:;">Hộp thư</a>
+                          </div>
+                        </div>
+                        <div class="box-card">
+                          <div class="card-content">
+                            <div class="card-top">
+                              <span class="card-num">0</span>
+                              <span class="card-icon bg-amber"><i class="fa fa-bell-o"></i></span>
+                            </div>
+                            <a class="txt" href="javascript:;">Thông báo</a>
+                          </div>
+                        </div>
+                        <div class="box-card" data-audit="card-clip-tablet">
+                          <div class="card-content">
+                            <div class="card-top">
+                              <span class="card-num">0</span>
+                              <span class="card-icon bg-teal"><i class="fa fa-list-alt"></i></span>
+                            </div>
+                            <a class="txt" href="javascript:;" title="Phiếu khảo sát">Phiếu khảo sát</a>
+                          </div>
+                        </div>
+                        <div class="box-card" data-audit="card-clip-desktop">
+                          <div class="card-content">
+                            <div class="card-top">
+                              <span class="card-num">0</span>
+                              <span class="card-icon bg-red"><i class="fa fa-calendar-plus-o"></i></span>
+                            </div>
+                            <a class="txt" href="javascript:;" title="Chưa đề xuất dạy bù">Chưa đề xuất dạy bù</a>
+                          </div>
+                        </div>
+                      </div>
+
+                      <!-- Empty #ViewThongKeGioGiangDashboard -->
+                      <div class="empty-stats-placeholder" data-audit="empty-gio-giang">
+                        <span>#ViewThongKeGioGiangDashboard</span>
+                        <small>(Vùng rỗng chưa hiển thị dữ liệu)</small>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Dynamic Simulated Tab Pane when user clicks sidebar items -->
+                <div class="dashboard-iframe-sim" id="pane-dynamic" style="display: none;">
+                  <div class="dynamic-page-card">
+                    <div class="dynamic-page-head">
+                      <h3 id="dynTitle">Chức năng</h3>
+                      <span class="dyn-url-badge" id="dynUrl">/DiemSo/...</span>
+                    </div>
+                    <p class="dyn-desc">
+                      Trên hệ thống hiện tại, để mở chức năng này, giảng viên phải đi qua <strong>3–4 tầng điều hướng</strong> trong sidebar (Nhóm → Danh mục → Danh mục con → Mục lá) và hệ thống nạp trang trong <code>&lt;iframe&gt;</code>, buộc phải lọc lại Học kỳ / Đợt / Lớp học phần từ đầu.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Floating Theme Customizer -->
+            <div class="customizer-links" title="Tùy chỉnh giao diện (24 màu)">
+              <i class="fa fa-cog fa-spin"></i>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- =========================================================
+           MODE 3: REDESIGNED UX PROPOSAL FOR LECTURERS (TLU-Digi v2)
+           ========================================================= -->
+      <div class="redesign-root" id="redesignRoot" style="display: none;">
+        <header class="rd-header">
+          <div class="rd-header-wave" aria-hidden="true"></div>
+          <div class="rd-header-left">
+            <button class="rd-menu-btn" id="rdMobileDrawerBtn" aria-label="Menu">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+            </button>
+            <div class="rd-brand">
+              <!-- Vector SVG recreation of the new TLU Shield Logo -->
+              <svg class="rd-tlu-shield" width="38" height="42" viewBox="0 0 64 72" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo Đại học Thủy Lợi">
+                <path d="M32 3L59 12V35C59 51.5 46.5 63.5 32 69C17.5 63.5 5 51.5 5 35V12L32 3Z" fill="#0B3C8C" stroke="#FFFFFF" stroke-width="2.5"/>
+                <path d="M32 3L59 12V35C59 51.5 46.5 63.5 32 69V3Z" fill="#C81E2B"/>
+                <path d="M32 3L59 12V35C59 51.5 46.5 63.5 32 69C17.5 63.5 5 51.5 5 35V12L32 3Z" stroke="#FFFFFF" stroke-width="2.5"/>
+                <!-- Dam / Archway + Circuit lines (Left Blue) -->
+                <path d="M13 46V31C13 27 16 25 20 25H30" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M19 46V34C19 31.5 21 30 24 30H30" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+                <path d="M25 46V37C25 35.5 26.5 35 28.5 35H30" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/>
+                <path d="M16 18H24L27 15H30M18 21H26" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round"/>
+                <!-- Vertical TLU (Right Red) -->
+                <text x="45" y="34" fill="#FFFFFF" font-family="system-ui, sans-serif" font-weight="900" font-size="15" text-anchor="middle" transform="rotate(-90 45 34)" letter-spacing="1">TLU</text>
+                <!-- Open book + 1959 base -->
+                <path d="M12 49C19 47 26 48 32 51C38 48 45 47 52 49" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M14 53C20 51.5 26 52 32 54.5C38 52 44 51.5 50 53" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/>
+                <text x="32" y="63" fill="#FFFFFF" font-family="system-ui, sans-serif" font-weight="700" font-size="8.5" text-anchor="middle">1959</text>
+              </svg>
+              <div class="rd-brand-text">
+                <strong>ĐẠI HỌC THỦY LỢI</strong>
+                <small>Cổng Giảng Viên · HK2 (2026–2027)</small>
+              </div>
+            </div>
+          </div>
+
+          <div class="rd-search-box">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="text" id="rdSearchInput" placeholder="Tìm nhanh chức năng, lớp học phần, sinh viên... (Ctrl+K)" />
+          </div>
+
+          <div class="rd-header-right">
+            <button class="rd-icon-btn" title="Thông báo">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+              <span class="rd-dot">2</span>
+            </button>
+            <div class="rd-user-pill">
+              <span class="rd-avatar">GV</span>
+              <span class="rd-user-name">Giảng viên TLU</span>
+              <button class="rd-logout-btn" title="Đăng xuất (luôn hiển thị trên mọi thiết bị)">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="rd-crimson-stripe" aria-hidden="true"></div>
+        </header>
+
+        <div class="rd-body">
+          <!-- Flat, spacious 256px sidebar with modern stroke icons -->
+          <aside class="rd-sidebar" id="rdSidebar">
+            <nav class="rd-nav">
+              <div class="rd-nav-group">TÁC VỤ HÀNG NGÀY</div>
+              <a class="rd-nav-item active" href="javascript:;">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+                Tổng quan Giảng dạy
+              </a>
+              <a class="rd-nav-item" href="javascript:;">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                Lịch giảng dạy tuần
+              </a>
+              <a class="rd-nav-item" href="javascript:;">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM20 14v7h-6"/></svg>
+                Điểm danh nhanh (QR)
+              </a>
+              <a class="rd-nav-item" href="javascript:;">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+                Nhập điểm Lớp học phần
+              </a>
+
+              <div class="rd-nav-group">QUẢN LÝ &amp; HÀNH CHÍNH</div>
+              <a class="rd-nav-item" href="javascript:;">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                Nhập điểm thi / Túi bài thi
+              </a>
+              <a class="rd-nav-item" href="javascript:;">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+                Đề xuất dạy bù / dạy thay
+              </a>
+              <a class="rd-nav-item" href="javascript:;">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                Sổ tay GV &amp; Lớp chủ nhiệm
+              </a>
+              <a class="rd-nav-item" href="javascript:;">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                Đề cương học phần
+              </a>
+              <a class="rd-nav-item" href="javascript:;">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                Thống kê giờ giảng
+              </a>
+            </nav>
+            <div class="rd-sidebar-motto">
+              <span><b>Đ</b>OÀN KẾT</span> · <span><b>H</b>ỘI NHẬP</span> · <span><b>T</b>IÊN PHONG</span> · <span><b>L</b>AN TỎA</span>
+            </div>
+          </aside>
+
+          <!-- Role-first Lecturer Dashboard -->
+          <main class="rd-main">
+            <div class="rd-welcome-bar">
+              <div>
+                <h2>Lịch giảng dạy &amp; Lớp học phần hôm nay</h2>
+                <p>Thứ Sáu, 01/01/2027 · Học kỳ 2 (2026–2027) — Truy cập trực tiếp thao tác không cần lọc nhiều tầng</p>
+              </div>
+              <div class="rd-quick-actions">
+                <button class="rd-btn-primary">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM20 14v7h-6"/></svg>
+                  Điểm danh ngay
+                </button>
+                <button class="rd-btn-secondary">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="12" y1="11" x2="12" y2="17"/><line x1="9" y1="14" x2="15" y2="14"/></svg>
+                  Đề xuất dạy bù
+                </button>
+              </div>
+            </div>
+
+            <!-- KPI Cards (Responsive grid, no text clipping) -->
+            <div class="rd-kpi-grid">
+              <div class="rd-kpi-card">
+                <span class="rd-kpi-label">Tiết dạy hôm nay</span>
+                <strong class="rd-kpi-val">4 tiết</strong>
+                <small class="rd-kpi-sub">2 lớp học phần</small>
+              </div>
+              <div class="rd-kpi-card">
+                <span class="rd-kpi-label">Lớp đang phụ trách</span>
+                <strong class="rd-kpi-val">5 lớp</strong>
+                <small class="rd-kpi-sub">218 sinh viên</small>
+              </div>
+              <div class="rd-kpi-card">
+                <span class="rd-kpi-label">Cần nhập điểm</span>
+                <strong class="rd-kpi-val warn">2 lớp</strong>
+                <small class="rd-kpi-sub">Hạn cuối: 15/01/2027</small>
+              </div>
+              <div class="rd-kpi-card">
+                <span class="rd-kpi-label">Thông báo / Hộp thư</span>
+                <strong class="rd-kpi-val">2 mới</strong>
+                <small class="rd-kpi-sub">Phòng Đào tạo</small>
+              </div>
+            </div>
+
+            <div class="rd-content-grid">
+              <!-- Direct Current Classes with 1-click actions -->
+              <section class="rd-panel">
+                <div class="rd-panel-head">
+                  <h3><i class="fa fa-graduation-cap"></i> Các lớp học phần đang giảng dạy</h3>
+                  <a href="javascript:;" class="rd-link">Xem tất cả</a>
+                </div>
+                <div class="rd-class-list">
+                  <div class="rd-class-item">
+                    <div class="rd-class-info">
+                      <span class="rd-class-code">CSE481 · 65CNTT1</span>
+                      <strong>Công nghệ phần mềm</strong>
+                      <small><i class="fa fa-clock-o"></i> Tiết 1–3 · Phòng 305-A2 · 52 SV</small>
+                    </div>
+                    <div class="rd-class-actions">
+                      <button class="rd-act-btn"><i class="fa fa-qrcode"></i> Điểm danh</button>
+                      <button class="rd-act-btn"><i class="fa fa-pencil"></i> Điểm TK</button>
+                      <button class="rd-act-btn"><i class="fa fa-users"></i> DSSV</button>
+                    </div>
+                  </div>
+                  <div class="rd-class-item">
+                    <div class="rd-class-info">
+                      <span class="rd-class-code">CSE485 · 65HTTT2</span>
+                      <strong>Phân tích &amp; Thiết kế hệ thống</strong>
+                      <small><i class="fa fa-clock-o"></i> Tiết 7–9 · Phòng 201-C1 · 48 SV</small>
+                    </div>
+                    <div class="rd-class-actions">
+                      <button class="rd-act-btn"><i class="fa fa-qrcode"></i> Điểm danh</button>
+                      <button class="rd-act-btn"><i class="fa fa-pencil"></i> Điểm TK</button>
+                      <button class="rd-act-btn"><i class="fa fa-users"></i> DSSV</button>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <!-- Today's Schedule -->
+              <section class="rd-panel">
+                <div class="rd-panel-head">
+                  <h3><i class="fa fa-calendar-check-o"></i> Tiến độ nhập điểm &amp; Nhắc việc</h3>
+                </div>
+                <ul class="rd-task-list">
+                  <li>
+                    <span class="rd-tag tag-warn">Sắp đến hạn</span>
+                    <div>
+                      <strong>Nhập điểm thường kỳ — 65CNTT1</strong>
+                      <small>Đã hoàn thành 40/52 sinh viên</small>
+                    </div>
+                    <button class="rd-act-btn">Mở ngay</button>
+                  </li>
+                  <li>
+                    <span class="rd-tag tag-info">Lịch thi</span>
+                    <div>
+                      <strong>Chấm túi bài thi — Nhập môn AI</strong>
+                      <small>Có 1 túi bài cần thống nhất điểm</small>
+                    </div>
+                    <button class="rd-act-btn">Mở ngay</button>
+                  </li>
+                </ul>
+              </section>
+            </div>
+          </main>
+        </div>
+      </div>
+
+      <!-- =========================================================
+           MODE 4: EXECUTIVE PROPOSAL FOR LEADERSHIP
+           ========================================================= -->
+      <div class="proposal-root" id="proposalRoot" style="display: none;">
+        <div class="prop-container">
+          <div class="prop-hero">
+            <div class="prop-hero-left">
+              <span class="prop-eyebrow">BÁO CÁO PHÂN TÍCH &amp; ĐỀ XUẤT CẢI TIẾN UI/UX</span>
+              <h1>Nâng cấp Giao diện Cổng Giảng viên (TLU E-Office)</h1>
+              <p>Đề xuất chuyển đổi từ mô hình quản trị hành chính đa tầng sang <strong>Cổng tác nghiệp Giảng viên</strong> hiện đại, chuẩn Responsive đa thiết bị và đồng bộ nhận diện <strong>Khiên Đại học Thủy Lợi (1959)</strong>.</p>
+            </div>
+            <div class="prop-hero-actions">
+              <button class="rd-btn-primary" onclick="window.print()">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+                In / Lưu PDF trình Lãnh đạo
+              </button>
+              <button class="rd-btn-secondary" id="propJumpRedesign">Xem Demo Giao diện Mới</button>
+            </div>
+          </div>
+
+          <div class="prop-metrics-row">
+            <div class="prop-metric">
+              <strong>4 → 1</strong>
+              <span>Giảm số bước vào Nhập điểm / Điểm danh</span>
+            </div>
+            <div class="prop-metric">
+              <strong>100%</strong>
+              <span>Khắc phục lỗi che khuất Tablet &amp; ẩn Đăng xuất Mobile</span>
+            </div>
+            <div class="prop-metric">
+              <strong>10 lỗi</strong>
+              <span>Nhược điểm kỹ thuật &amp; UX đã kiểm chứng trên hệ thống thật</span>
+            </div>
+          </div>
+
+          <section class="prop-section">
+            <h2>1. Đối chiếu Hiện trạng (/HeThong) &amp; Đề xuất Cải tiến</h2>
+            <div class="prop-table-wrap">
+              <table class="prop-table">
+                <thead>
+                  <tr>
+                    <th>Tiêu chí</th>
+                    <th>Hiện trạng (giangvien.tlu.edu.vn/HeThong)</th>
+                    <th>Đề xuất Cải tiến (TLU-Digi v2)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Màn hình mặc định</strong></td>
+                    <td>Hiển thị <em>Lịch công tác chung</em> rỗng (<code>Ngày này chưa có lịch</code>) và 4 thẻ số <code>0</code>. Không có lịch dạy hay lớp đang phụ trách.</td>
+                    <td>Mở thẳng <strong>Dashboard Giảng viên</strong>: Lịch dạy hôm nay, danh sách lớp học phần kèm nút 1-click (Điểm danh, Điểm TK, DSSV) và nhắc hạn nhập điểm.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Điều hướng &amp; Tìm kiếm</strong></td>
+                    <td>Menu cây 3–4 tầng đóng mặc định; cấp 3 không thụt lề (<code>padding-left: 43px !important</code>); ghim đè lên icon; thanh tìm kiếm bị ẩn.</td>
+                    <td>Làm phẳng tối đa <strong>2 cấp</strong>, mở rộng <code>256px</code> không cắt chữ; bổ sung tìm kiếm nhanh <code>Ctrl+K</code> theo tên chức năng / mã lớp.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Responsive Tablet &amp; Mobile</strong></td>
+                    <td>Tablet <code>768px</code>: Sidebar đè lên 31% nội dung. Mobile <code>375px</code>: Ẩn hoàn toàn nút <strong>Đăng xuất</strong>; trang đăng nhập tràn form ra khỏi màn hình.</td>
+                    <td>Mobile-first: Tự động thu sidebar thành Drawer trượt, giữ nút Đăng xuất trên mọi màn hình, thẻ KPI co giãn linh hoạt.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Màu sắc, Icon &amp; Font chữ</strong></td>
+                    <td>Màu <code>#0a558c</code> phẳng, font <code>Tahoma</code> thô, trộn lẫn icon cũ (FontAwesome 4.7 + Simple Line + ASCVN).</td>
+                    <td>Đồng bộ <strong>Logo Khiên TLU 1959</strong> (Cobalt <code>#0B3C8C</code> + Crimson <code>#C81E2B</code>), font <code>Be Vietnam Pro</code> tối ưu tiếng Việt, bộ icon SVG nét mảnh đồng nhất.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="prop-section">
+            <h2>2. Lộ trình Triển khai Khuyến nghị (3 Giai đoạn)</h2>
+            <div class="prop-roadmap">
+              <div class="prop-phase">
+                <span class="phase-badge p1">Giai đoạn 1 · Khẩn cấp (1–2 tuần)</span>
+                <h3>Vá lỗi Responsive &amp; CSS Sidebar</h3>
+                <ul>
+                  <li>Bỏ quy tắc ẩn <code>.dropdown-user</code> ở <code>@media (max-width: 480px)</code> để khôi phục nút Đăng xuất trên điện thoại.</li>
+                  <li>Ẩn <code>.page-sidebar</code> thành drawer trên Tablet (<code>≤991px</code>) để không đè lên bảng nội dung.</li>
+                  <li>Sửa <code>padding-left</code> cấp 3, đặt lại vị trí <code>right</code> cho nút ghim, bỏ <code>height: 598px</code> cứng ở lịch.</li>
+                </ul>
+              </div>
+              <div class="prop-phase">
+                <span class="phase-badge p2">Giai đoạn 2 · Trọng tâm (3–4 tuần)</span>
+                <h3>Dashboard Giảng viên &amp; Điều hướng phẳng</h3>
+                <ul>
+                  <li>Thiết lập trang chủ mặc định theo vai trò Giảng viên (Lịch dạy tuần + Lớp học phần hiện tại + Nhắc hạn nhập điểm).</li>
+                  <li>Gom nhóm menu tối đa 2 cấp và bật thanh tìm kiếm nhanh <code>Ctrl+K</code>.</li>
+                </ul>
+              </div>
+              <div class="prop-phase">
+                <span class="phase-badge p3">Giai đoạn 3 · Đồng bộ (1–2 tháng)</span>
+                <h3>Nhận diện Khiên TLU &amp; Hiện đại hóa Frontend</h3>
+                <ul>
+                  <li>Áp dụng bộ màu Cobalt – Crimson, font <code>Be Vietnam Pro</code> và bộ icon SVG đồng nhất.</li>
+                  <li>Từng bước loại bỏ <code>&lt;iframe&gt;</code> và xung đột CSS giữa Bootstrap 3 / Bootstrap 5 / Kendo cũ.</li>
+                </ul>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <!-- Interactive Quick Action Modal for Mode 3 -->
+      <div class="rd-modal-backdrop" id="rdQuickModal" style="display: none;">
+        <div class="rd-modal">
+          <div class="rd-modal-head">
+            <h4 id="rdModalTitle">Thao tác nhanh</h4>
+            <button id="rdModalClose" aria-label="Đóng">&times;</button>
+          </div>
+          <div class="rd-modal-body" id="rdModalBody"></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Slide-over Audit Findings Drawer -->
+  <aside class="findings-drawer" id="findingsDrawer">
+    <div class="findings-head">
+      <h3><i class="fa fa-exclamation-triangle"></i> Phân tích 10 Nhược điểm Thiết kế</h3>
+      <button id="closeFindingsBtn" aria-label="Đóng">&times;</button>
+    </div>
+    <div class="findings-list">
+      <div class="finding-item critical">
+        <span class="f-tag">UX / Điều hướng</span>
+        <h4>1. Màn hình mặc định không phục vụ vai trò Giảng viên</h4>
+        <p>Vào <code>/HeThong</code> chỉ thấy Lịch công tác chung rỗng (<code>Ngày này chưa có lịch</code>) và 4 thẻ số <code>0</code>, không có Lịch giảng dạy hay thao tác nhanh cho các Lớp học phần đang dạy.</p>
+      </div>
+      <div class="finding-item critical">
+        <span class="f-tag">Kiến trúc thông tin</span>
+        <h4>2. Menu cây 3–4 tầng quá sâu, ghim chỉ là giải pháp tạm</h4>
+        <p>Để nhập điểm phải mở <code>CÔNG TÁC GIẢNG DẠY → Quản lý kết quả học tập → Quản lý KQHT theo LHP → Nhập điểm thường kỳ</code>. Khi mở ra, mọi thao tác lại phải lọc lại từ đầu.</p>
+      </div>
+      <div class="finding-item high">
+        <span class="f-tag">Sidebar CSS</span>
+        <h4>3. Cấp 3 không thụt lề &amp; thiếu đường nhánh cây</h4>
+        <p><code>.sub-menu li a</code> ép cứng <code>padding-left: 43px !important</code> cho cả cấp 2 lẫn cấp 3, khiến mục con nhìn ngang hàng với mục cha.</p>
+      </div>
+      <div class="finding-item high">
+        <span class="f-tag">Sidebar CSS</span>
+        <h4>4. Chữ đè lên mũi tên &amp; xuống dòng bị cắt</h4>
+        <p><code>width: 235px</code> quá hẹp với nhãn tiếng Việt dài (<code>Nhập điểm túi bài thi - thống nhất điểm</code>); <code>Quản lý KQHT theo LHP</code> chạm sát mũi tên <code>v</code> bên phải.</p>
+      </div>
+      <div class="finding-item medium">
+        <span class="f-tag">Sidebar CSS</span>
+        <h4>5. Nút ghim đè lên icon của mục menu</h4>
+        <p><code>button.submit-pin-menu</code> đặt <code>position: absolute; top: 2px</code> nhưng thiếu <code>right</code>, nên dính sát mép trái <code>x=0</code> và che icon của <code>Lịch theo tiến độ</code>.</p>
+      </div>
+      <div class="finding-item critical">
+        <span class="f-tag">Responsive (768px)</span>
+        <h4>6. Tablet: Sidebar đè lên 31% nội dung chính</h4>
+        <p>Ở <code>768×1024</code>, <code>.content-site</code> mở rộng <code>left: 0; width: 768px</code> nhưng <code>.page-sidebar</code> (235px) vẫn nổi đè lên trên, che khuất bảng Lịch công tác.</p>
+      </div>
+      <div class="finding-item critical">
+        <span class="f-tag">Responsive (375px)</span>
+        <h4>7. Mobile: Ẩn mất menu Người dùng &amp; Đăng xuất</h4>
+        <p><code>@media (max-width: 480px)</code> đặt <code>display: none</code> cho <code>li.dropdown:last-child</code>, làm biến mất hoàn toàn nút <strong>Đăng xuất / Đổi mật khẩu</strong> trên điện thoại.</p>
+      </div>
+      <div class="finding-item high">
+        <span class="f-tag">Responsive (Card)</span>
+        <h4>8. Cắt chữ trong thẻ Dashboard (Desktop &amp; Tablet)</h4>
+        <p>Ở 1280px, <code>Chưa đề xuất dạy bù</code> bị cắt thành <code>Chưa đề xuất dạy b</code>. Ở 768px, <code>col-md-6</code> ép thẻ còn <code>93px</code> làm cắt cả <code>Phiếu khảo sát</code>.</p>
+      </div>
+      <div class="finding-item medium">
+        <span class="f-tag">Layout / Iframe</span>
+        <h4>9. Bọc toàn bộ nội dung trong &lt;iframe&gt; &amp; chiều cao cứng</h4>
+        <p><code>#calendar-widget</code> gán cứng <code>height: 598px</code> tạo khoảng trắng khổng lồ trên mobile; dùng <code>iframe</code> khiến URL không đổi khi chuyển tab và khó responsive.</p>
+      </div>
+      <div class="finding-item medium">
+        <span class="f-tag">Công nghệ</span>
+        <h4>10. Chồng chéo CSS (Bootstrap 5 + Bootstrap 3 + Metronic + Kendo)</h4>
+        <p>Nạp cùng lúc hơn 20 file CSS xung đột độ ưu tiên (<code>!important</code> tràn lan), làm việc bảo trì và sửa lỗi giao diện rất tốn công.</p>
+      </div>
+    </div>
+  </aside>
+
+  <script src="app.js"></script>
+</body>
+</html>
