@@ -1857,13 +1857,24 @@ body[data-viewport="mobile"] .rd-class-actions {
 }
 
 @media (max-width: 640px) {
+  .rd-header {
+    padding: 0 10px;
+    gap: 8px;
+  }
+  .rd-header-left, .rd-header-right {
+    gap: 8px;
+  }
+  .rd-tlu-shield {
+    width: 30px;
+    height: 34px;
+  }
   .rd-search-box,
   .rd-user-name,
   .rd-brand-text small {
     display: none;
   }
   .rd-brand-text strong {
-    font-size: 13px;
+    font-size: 12px;
     white-space: nowrap;
   }
   .rd-main {
