@@ -216,6 +216,9 @@
     rdQuickModal.addEventListener('click', (e) => {
       if (e.target === rdQuickModal) rdQuickModal.style.display = 'none';
     });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') rdQuickModal.style.display = 'none';
+    });
 
     document.querySelectorAll('.rd-act-btn, .rd-btn-primary, .rd-btn-secondary').forEach((btn) => {
       if (btn.id === 'propJumpRedesign' || btn.getAttribute('onclick')) return;
